@@ -1,5 +1,7 @@
 # CitedWise AI-readiness check
 
+[![CitedWise MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.citedwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.citedwise/mcp)
+
 A GEO/AEO (generative and answer engine optimization) audit for CI/CD. This GitHub Action checks whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach, read and quote your page, and fails the build when its [CitedWise](https://citedwise.com) score drops below a threshold. A deploy that adds `noindex`, breaks server rendering or blocks most AI search crawlers never reaches production unnoticed.
 
 ## Quick start
