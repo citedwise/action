@@ -1,6 +1,6 @@
 # CitedWise AI-readiness check
 
-A GEO/AEO (generative and answer engine optimization) audit for CI/CD. This GitHub Action checks whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach, read and quote your page, and fails the build when its [CitedWise](https://citedwise.com) score drops below a threshold. A deploy that adds `noindex`, breaks server rendering or blocks AI crawlers never reaches production unnoticed.
+A GEO/AEO (generative and answer engine optimization) audit for CI/CD. This GitHub Action checks whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach, read and quote your page, and fails the build when its [CitedWise](https://citedwise.com) score drops below a threshold. A deploy that adds `noindex`, breaks server rendering or blocks most AI search crawlers never reaches production unnoticed.
 
 ## Quick start
 
@@ -37,7 +37,7 @@ The page must be publicly reachable: a production URL or a preview deployment wo
 - **Rendering:** whether your content is in the HTML without JavaScript
 - **Discoverability:** `llms.txt`, XML sitemap, canonical URL
 - **Structured data:** valid JSON-LD and content schemas
-- **Content and trust:** headings, quotable paragraphs, bylines, update dates
+- **Content and trust:** headings, quotable paragraphs, bylines and update dates (on articles)
 
 ## How many runs the free key covers
 
@@ -129,11 +129,11 @@ See the [docs](https://citedwise.com/docs) for the CLI, the REST API and the MCP
 
 ### How do I fail a CI build if AI crawlers can't read my website?
 
-Add this Action and set `fail-under` to your minimum score. Blocked crawlers, `noindex` and content that needs JavaScript all count against the score, and the job fails when it is below your minimum.
+Add this Action and set `fail-under` (default 70). `noindex`, an error status, a page with almost no content without JavaScript, or a `robots.txt` that blocks most AI search crawlers caps the score at 45, so the job fails at any threshold above that. Blocking only a few search crawlers lowers the score slightly, and the report names them. Blocking training-only crawlers such as GPTBot costs nothing.
 
 ### Does it work with GitLab CI, Jenkins or other CI systems?
 
-Yes. Run `npx citedwise <url> --fail-under 80` in any CI with Node.js, with `CITEDWISE_API_KEY` set.
+Yes. Run `npx citedwise <url> --fail-under 80` in any CI with Node.js 20.11 or newer, with `CITEDWISE_API_KEY` set.
 
 ### Is there an MCP server?
 
@@ -141,7 +141,7 @@ Yes. CitedWise has a hosted MCP server, so assistants such as Claude, ChatGPT an
 
 ### Does a high score mean ChatGPT will cite my site?
 
-No. It means assistants can reach, read and quote the page. Whether they cite it also depends on your content and reputation.
+No. It means the page is in good shape for assistants to reach, read and quote; check the report for any individual crawler you block. Whether they cite it also depends on your content and reputation.
 
 ## License
 
